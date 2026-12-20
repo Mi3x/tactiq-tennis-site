@@ -52,6 +52,11 @@ header{position:sticky;top:0;z-index:20;background:rgba(11,30,51,.88);backdrop-f
 .landmap{position:absolute;z-index:3;right:28px;top:24px;background:rgba(11,30,51,.55);border:1px solid rgba(240,247,236,.25);
   border-radius:12px;padding:10px 12px 8px;backdrop-filter:blur(3px)}
 .landmap svg{display:block}
+.lm-tabs{display:flex;gap:6px;margin-bottom:8px}
+.lm-tabs button{background:transparent;border:1px solid rgba(240,247,236,.3);color:#cfdbe8;border-radius:999px;padding:4px 11px;font:700 11px var(--body);cursor:pointer}
+.lm-tabs button.on{background:var(--lime);color:var(--navy);border-color:var(--lime)}
+.landmap[data-mode=land] .lm-heat,.landmap[data-mode=land] .lm-cap-heat{display:none}
+.landmap[data-mode=heat] [id^=lmDots],.landmap[data-mode=heat] .lm-cap-land{display:none}
 .landmap .lm-tall{display:none}
 .landmap .cap{font:600 11px var(--body);letter-spacing:1px;color:#cfdbe8;margin:6px 0 0;display:flex;gap:10px;align-items:center;justify-content:space-between}
 .landmap .cap i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:0}
@@ -69,6 +74,10 @@ header{position:sticky;top:0;z-index:20;background:rgba(11,30,51,.88);backdrop-f
   .landmap .lm-wide{display:none}
   .landmap .lm-tall{display:block}
   .landmap .cap{font-size:9px}
+  .lm-tabs button{padding:3px 7px;font-size:9px}
+  .landmap{max-width:142px}
+  .landmap .lm-tall{width:60px;height:160px;margin:0 auto}
+  .landmap .cap{flex-direction:column;gap:2px;align-items:flex-start;font-size:8.5px}
   #heroSample{preserveAspectRatio:none}
 }
 /* sections */
@@ -106,6 +115,21 @@ h2{font-family:var(--display);font-size:clamp(26px,3.4vw,38px);line-height:1.15;
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px;text-align:left}
 summary{cursor:pointer;font-weight:600}
 details p{color:var(--muted);margin:10px 0 0}
+.act{display:grid;grid-template-columns:340px minmax(0,1fr);gap:36px;align-items:start;margin-top:8px}
+.phone{position:relative;border:6px solid var(--card);border-radius:26px;overflow:hidden;background:#000;aspect-ratio:9/16}
+.phone video{width:100%;height:100%;object-fit:cover;display:block}
+.live{position:absolute;left:12px;top:12px;background:rgba(11,30,51,.75);color:var(--lime);font:700 11px var(--body);letter-spacing:1.5px;border-radius:6px;padding:4px 9px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpis .k{background:var(--navy2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpis .k b{display:block;font-family:var(--display);font-size:26px;color:var(--lime);font-weight:400}
+.kpis .k span{color:var(--muted);font-size:13px}
+.heatcard{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:22px;align-items:start}
+.hm{text-align:center}.hm img{height:320px;display:block}
+.hm span{display:block;font-weight:700;font-size:13px;margin-top:6px}
+.zr{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}
+.zl{width:56px;color:#cfdbe8}.zb{flex:1;height:12px;background:var(--navy);border-radius:4px;overflow:hidden;display:flex}.zb i{display:block}
+.zv{width:34px;color:var(--muted);font-size:12px}
+@media (max-width:900px){.act{grid-template-columns:1fr}.phone{max-width:340px;margin:0 auto}.kpis{grid-template-columns:repeat(2,1fr)}.heatcard{grid-template-columns:1fr 1fr}.zones{grid-column:1/-1}.hm img{height:240px;margin:0 auto}}
 .privacy{background:rgba(217,246,75,.06);border:1px dashed var(--lime);border-radius:16px;padding:24px;max-width:760px;margin:0 auto}
 footer{border-top:1px solid #15304b;padding:36px 0 110px;color:var(--muted);font-size:14px}
 .socials{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0}
@@ -151,6 +175,7 @@ const CONFIG = {
       <a href="#features" data-i="nav_features">Features</a>
       <a href="#who" data-i="nav_who">Who it's for</a>
       <a href="#how" data-i="nav_how">How it works</a>
+      <a href="#action">In action</a>
       <a href="#packages" data-i="nav_packages">Packages</a>
       <a href="#faq" data-i="nav_faq">FAQ</a>
     </nav>
@@ -214,22 +239,26 @@ const CONFIG = {
     <a class="textlink" href="#report">See a sample report →</a>
   </div>
   <span class="sample" id="heroTag">SAMPLE RALLY</span>
-  <div class="landmap hide" id="landMap"><svg class="lm-wide" width="300" height="160" viewBox="-1.4 -6.9 26.57 13.8" aria-label="Ball landing map">
+  <div class="landmap hide" id="landMap" data-mode="land">
+    <div class="lm-tabs" role="tablist"><button class="on" data-m="land">Landings</button><button data-m="heat">Heat map</button></div><svg class="lm-wide" width="320" height="120" viewBox="-6.5 -6.9 36.77 13.8" aria-label="Ball landing map">
   <rect x="0" y="-5.485" width="23.77" height="10.97" fill="rgba(43,77,155,.55)"/>
+  <image class="lm-heat" href="media/heat_both_wide.png" x="-6.5" y="-6.9" width="36.77" height="13.8" preserveAspectRatio="none"/>
   <g fill="none" stroke="#f0f7ec" stroke-width=".12">
    <rect x="0" y="-5.485" width="23.77" height="10.97"/><line x1="0" y1="-4.115" x2="23.77" y2="-4.115"/><line x1="0" y1="4.115" x2="23.77" y2="4.115"/>
    <line x1="5.485" y1="-4.115" x2="5.485" y2="4.115"/><line x1="18.285" y1="-4.115" x2="18.285" y2="4.115"/><line x1="5.485" y1="0" x2="18.285" y2="0"/>
   </g>
   <line x1="11.885" y1="-6.3" x2="11.885" y2="6.3" stroke="#f0f7ec" stroke-width=".18" stroke-dasharray=".5 .35"/>
-  <g id="lmDotsW"></g></svg><svg class="lm-tall" width="92" height="172" viewBox="-6.9 -1.4 13.8 26.57" aria-label="Ball landing map">
+  <g id="lmDotsW"></g></svg><svg class="lm-tall" width="80" height="214" viewBox="-6.9 -6.5 13.8 36.77" aria-label="Ball landing map">
   <rect x="-5.485" y="0" width="10.97" height="23.77" fill="rgba(43,77,155,.55)"/>
+  <image class="lm-heat" href="media/heat_both_tall.png" x="-6.9" y="-6.5" width="13.8" height="36.77" preserveAspectRatio="none"/>
   <g fill="none" stroke="#f0f7ec" stroke-width=".14">
    <rect x="-5.485" y="0" width="10.97" height="23.77"/><line x1="-4.115" y1="0" x2="-4.115" y2="23.77"/><line x1="4.115" y1="0" x2="4.115" y2="23.77"/>
    <line x1="-4.115" y1="5.485" x2="4.115" y2="5.485"/><line x1="-4.115" y1="18.285" x2="4.115" y2="18.285"/><line x1="0" y1="5.485" x2="0" y2="18.285"/>
   </g>
   <line x1="-6.3" y1="11.885" x2="6.3" y2="11.885" stroke="#f0f7ec" stroke-width=".2" stroke-dasharray=".5 .35"/>
   <g id="lmDotsT"></g></svg>
-    <p class="cap"><span>BALL LANDINGS</span><span><i style="background:#d9f64b"></i>in <i style="background:#D2693C;margin-left:6px"></i>out</span></p>
+    <p class="cap lm-cap-land"><span>BALL LANDINGS</span><span><i style="background:#d9f64b"></i>in <i style="background:#D2693C;margin-left:6px"></i>out</span></p>
+    <p class="cap lm-cap-heat"><span>PLAYER POSITIONS</span><span><i style="background:#38bdf8"></i>far <i style="background:#d9f64b;margin-left:6px"></i>near</span></p>
   </div>
 </div>
 
@@ -279,6 +308,37 @@ const CONFIG = {
       <div class="card"><h3 data-i="s2_t">Send it to us</h3><p data-i="s2_d">On WhatsApp or LINE — the video file or a Google Drive link.</p></div>
       <div class="card"><h3 data-i="s3_t">AI + analyst</h3><p data-i="s3_d">AI tracks ball and players; an analyst checks and tags every point.</p></div>
       <div class="card"><h3 data-i="s4_t">Get your report</h3><p data-i="s4_d">A phone-ready image, an A4 PDF and your highlight video.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="action">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow clay">SEE IT IN ACTION</p>
+      <h2>What TactIQ sees in 12 seconds</h2>
+      <p class="sub">Tracked from the clip at the top of this page — every bounce and every step.</p>
+    </div>
+    <div class="act">
+      <div class="phone"><video src="media/action_tall.mp4" poster="media/action_poster.jpg" muted playsinline autoplay loop preload="metadata"></video><span class="live">● TRACKING</span></div>
+      <div>
+        <div class="kpis">
+          <div class="k"><b>5</b><span>bounces tracked</span></div>
+          <div class="k"><b>4 / 5</b><span>landed in</span></div>
+          <div class="k"><b style="color:var(--text)">~8 m</b><span>near player ran</span></div>
+          <div class="k"><b style="color:var(--text)">~23 m</b><span>far player ran</span></div>
+        </div>
+        <div class="card heatcard">
+          <div class="hm"><img src="media/heat_far_card.png" alt="Far player heat map"><span style="color:#38bdf8">Far player</span></div>
+          <div class="hm"><img src="media/heat_near_card.png" alt="Near player heat map"><span style="color:var(--lime)">Near player</span></div>
+          <div class="zones">
+            <p style="font-weight:600;margin:0 0 10px">Where they played from</p>
+            <div class="zr"><span class="zl">Deep</span><span class="zb"><i style="width:27%;background:#38bdf8"></i></span><span class="zv">27%</span><span class="zb"><i style="width:0%;background:var(--lime)"></i></span><span class="zv">0%</span></div><div class="zr"><span class="zl">Behind</span><span class="zb"><i style="width:67%;background:#38bdf8"></i></span><span class="zv">67%</span><span class="zb"><i style="width:0%;background:var(--lime)"></i></span><span class="zv">0%</span></div><div class="zr"><span class="zl">Ahead</span><span class="zb"><i style="width:6%;background:#38bdf8"></i></span><span class="zv">6%</span><span class="zb"><i style="width:63%;background:var(--lime)"></i></span><span class="zv">63%</span></div><div class="zr"><span class="zl">Mid</span><span class="zb"><i style="width:0%;background:#38bdf8"></i></span><span class="zv">0%</span><span class="zb"><i style="width:37%;background:var(--lime)"></i></span><span class="zv">37%</span></div><div class="zr"><span class="zl">Net</span><span class="zb"><i style="width:0%;background:#38bdf8"></i></span><span class="zv">0%</span><span class="zb"><i style="width:0%;background:var(--lime)"></i></span><span class="zv">0%</span></div>
+            <p style="color:var(--muted);font-size:13px;margin:14px 0 16px">Your report shows this for a whole match — plus serves, errors and winning patterns.</p>
+            <a class="btn p js-wa" href="#">Send video on WhatsApp</a>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -455,6 +515,9 @@ document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
       last = t; requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
+    lm.querySelectorAll('.lm-tabs button').forEach(b => b.onclick = () => {
+      lm.dataset.mode = b.dataset.m; lm.querySelectorAll('.lm-tabs button').forEach(x => x.classList.toggle('on', x === b));
+    });
   }
   document.getElementById('heroSample').style.display = 'none';
   document.getElementById('heroTag').classList.add('hide');
