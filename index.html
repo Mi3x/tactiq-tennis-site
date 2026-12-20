@@ -38,7 +38,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(11,30,51,.88);backdrop-f
 /* hero */
 .hero{position:relative;min-height:78vh;background:#0f2a44;display:flex;align-items:center;overflow:hidden}
 .hero-media{position:absolute;inset:0;z-index:0}
-.hero-media video,.hero-media svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-media video,#heroSample{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero-media video{opacity:0;transition:opacity .8s}
 .hero-media video.show{opacity:1}
 .hero:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,30,51,.92) 0%,rgba(11,30,51,.65) 45%,rgba(11,30,51,.15) 100%)}
@@ -49,11 +49,26 @@ header{position:sticky;top:0;z-index:20;background:rgba(11,30,51,.88);backdrop-f
 .hero p.lead{font-size:18px;color:#cfdbe8;max-width:520px;margin:0 0 24px}
 .sample{display:inline-block;font:600 11px var(--body);letter-spacing:1px;border-radius:6px;padding:2px 8px;background:var(--clay);color:#fff3ea}
 .hero .sample{position:absolute;right:20px;bottom:18px;z-index:2}
+.landmap{position:absolute;z-index:3;right:28px;top:24px;background:rgba(11,30,51,.55);border:1px solid rgba(240,247,236,.25);
+  border-radius:12px;padding:10px 12px 8px;backdrop-filter:blur(3px)}
+.landmap svg{display:block}
+.landmap .lm-tall{display:none}
+.landmap .cap{font:600 11px var(--body);letter-spacing:1px;color:#cfdbe8;margin:6px 0 0;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.landmap .cap i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:0}
+.lm-dot{opacity:0;transition:opacity .25s}
+.lm-dot.on{opacity:1}
+.lm-ring{transform-box:fill-box;transform-origin:center}
+.lm-dot.on .lm-ring{animation:lmpulse 1s ease-out}
+@keyframes lmpulse{0%{transform:scale(.3);opacity:1}100%{transform:scale(2.6);opacity:0}}
 @media (max-width:760px){
   .hero{flex-direction:column;align-items:stretch;min-height:0;padding:36px 0 0}
   .hero:after{display:none}
   .hero-media{position:relative;order:2;height:460px;margin-top:20px}
-  .hero-media svg{object-fit:contain}
+  #heroSample{object-fit:contain}
+  .landmap{top:12px;bottom:auto;right:12px;padding:6px 8px 5px}
+  .landmap .lm-wide{display:none}
+  .landmap .lm-tall{display:block}
+  .landmap .cap{font-size:9px}
   #heroSample{preserveAspectRatio:none}
 }
 /* sections */
@@ -124,6 +139,8 @@ const CONFIG = {
   heroVideosMobile: ["media/hero_court_tall.mp4"],  // phones (portrait); leave [] to use heroVideos
   heroPoster: "media/poster_wide.jpg",
   heroCredit: "Hero video: Ahmet Kurt / Pexels",
+  // Ball landings tracked from the hero clip itself (t = seconds into the clip; X across, Y from the far baseline, metres)
+  heroLandings: [{"t": 3.19, "X": 1.68, "Y": 4.5, "in": true}, {"t": 5.34, "X": 1.52, "Y": 18.67, "in": true}, {"t": 7.64, "X": -2.76, "Y": 0.38, "in": true}, {"t": 10.11, "X": 0.35, "Y": 18.45, "in": true}, {"t": 11.58, "X": 5.35, "Y": 5.42, "in": false}],
 };
 </script>
 
@@ -197,6 +214,23 @@ const CONFIG = {
     <a class="textlink" href="#report">See a sample report →</a>
   </div>
   <span class="sample" id="heroTag">SAMPLE RALLY</span>
+  <div class="landmap hide" id="landMap"><svg class="lm-wide" width="300" height="160" viewBox="-1.4 -6.9 26.57 13.8" aria-label="Ball landing map">
+  <rect x="0" y="-5.485" width="23.77" height="10.97" fill="rgba(43,77,155,.55)"/>
+  <g fill="none" stroke="#f0f7ec" stroke-width=".12">
+   <rect x="0" y="-5.485" width="23.77" height="10.97"/><line x1="0" y1="-4.115" x2="23.77" y2="-4.115"/><line x1="0" y1="4.115" x2="23.77" y2="4.115"/>
+   <line x1="5.485" y1="-4.115" x2="5.485" y2="4.115"/><line x1="18.285" y1="-4.115" x2="18.285" y2="4.115"/><line x1="5.485" y1="0" x2="18.285" y2="0"/>
+  </g>
+  <line x1="11.885" y1="-6.3" x2="11.885" y2="6.3" stroke="#f0f7ec" stroke-width=".18" stroke-dasharray=".5 .35"/>
+  <g id="lmDotsW"></g></svg><svg class="lm-tall" width="92" height="172" viewBox="-6.9 -1.4 13.8 26.57" aria-label="Ball landing map">
+  <rect x="-5.485" y="0" width="10.97" height="23.77" fill="rgba(43,77,155,.55)"/>
+  <g fill="none" stroke="#f0f7ec" stroke-width=".14">
+   <rect x="-5.485" y="0" width="10.97" height="23.77"/><line x1="-4.115" y1="0" x2="-4.115" y2="23.77"/><line x1="4.115" y1="0" x2="4.115" y2="23.77"/>
+   <line x1="-4.115" y1="5.485" x2="4.115" y2="5.485"/><line x1="-4.115" y1="18.285" x2="4.115" y2="18.285"/><line x1="0" y1="5.485" x2="0" y2="18.285"/>
+  </g>
+  <line x1="-6.3" y1="11.885" x2="6.3" y2="11.885" stroke="#f0f7ec" stroke-width=".2" stroke-dasharray=".5 .35"/>
+  <g id="lmDotsT"></g></svg>
+    <p class="cap"><span>BALL LANDINGS</span><span><i style="background:#d9f64b"></i>in <i style="background:#D2693C;margin-left:6px"></i>out</span></p>
+  </div>
 </div>
 
 <section id="features">
@@ -400,6 +434,28 @@ document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
   let i = 0;
   const play = () => { els.forEach((v, k) => v.classList.toggle('show', k === i)); els[i].currentTime = 0; els[i].play().catch(() => {}); };
   els.forEach(v => v.onended = () => { i = (i + 1) % els.length; play(); });
+  const L = CONFIG.heroLandings || [];
+  if (L.length) {
+    const lm = document.getElementById('landMap'); lm.classList.remove('hide');
+    if (mobile) { const hm = document.getElementById('heroMedia'); hm.appendChild(lm); }
+    const NS = 'http://www.w3.org/2000/svg';
+    const mk = (g, cx, cy, r, inn) => {
+      const d = document.createElementNS(NS, 'g'); d.setAttribute('class', 'lm-dot');
+      const col = inn ? '#d9f64b' : '#D2693C';
+      d.innerHTML = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}"/><circle class="lm-ring" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="${r / 3}"/>`;
+      g.appendChild(d); return d;
+    };
+    const dotsW = L.map(p => mk(document.getElementById('lmDotsW'), p.Y, -p.X, 0.42, p.in));   // landscape: far baseline on the left
+    const dotsT = L.map(p => mk(document.getElementById('lmDotsT'), p.X, p.Y, 0.5, p.in));    // portrait: far baseline on top
+    let last = -1;
+    const tick = () => {
+      const v = els[i]; const t = v ? v.currentTime : 0;
+      if (t < last - 1) [...dotsW, ...dotsT].forEach(d => d.classList.remove('on'));   // clip looped
+      L.forEach((p, k) => { if (t >= p.t) { dotsW[k].classList.add('on'); dotsT[k].classList.add('on'); } });
+      last = t; requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
   document.getElementById('heroSample').style.display = 'none';
   document.getElementById('heroTag').classList.add('hide');
   play();
