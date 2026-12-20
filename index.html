@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TactIQ Tennis — AI match analysis from your phone video</title>
+<meta name="description" content="Send your tennis match video on LINE. AI tracks every ball, a tennis analyst checks every point, and you get a report in Thai or English.">
+<meta property="og:title" content="TactIQ Tennis — your match, analysed">
+<meta property="og:description" content="AI + analyst match reports from any phone video. No app, no setup.">
+<meta name="theme-color" content="#0b1e33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1e33;--navy2:#12293f;--card:#163250;--line:#2a4a6b;--lime:#d9f64b;--text:#f0f7ec;--muted:#9fb3c8;--orange:#e8975a;
+  --display:"Archivo Black",system-ui,sans-serif;--body:"Archivo",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(11,30,51,.88);backdrop-filter:blur(8px);border-bottom:1px solid #1a3550}
+.nav{display:flex;align-items:center;gap:18px;height:60px}
+.logo{font-family:var(--display);letter-spacing:2px;color:var(--lime);text-decoration:none;font-size:17px}
+.nav .links{display:flex;gap:18px;margin-left:auto;font-size:14px}
+.nav .links a{text-decoration:none;color:var(--muted)}
+.nav .links a:hover{color:var(--text)}
+.btn{display:inline-block;border-radius:10px;padding:12px 20px;font:600 15px var(--body);text-decoration:none;cursor:pointer;border:0}
+.btn.p{background:var(--lime);color:var(--navy)}
+.btn.s{background:transparent;color:var(--lime);border:1.5px solid var(--lime)}
+.btn.sm{padding:7px 14px;font-size:13px}
+/* hero */
+.hero{position:relative;min-height:78vh;display:flex;align-items:center;overflow:hidden}
+.hero-media{position:absolute;inset:0;z-index:0}
+.hero-media video,.hero-media svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-media video{opacity:0;transition:opacity .8s}
+.hero-media video.show{opacity:1}
+.hero:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,30,51,.92) 0%,rgba(11,30,51,.65) 45%,rgba(11,30,51,.15) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.eyebrow{font-size:12px;letter-spacing:2px;color:var(--lime);font-weight:600;margin:0 0 10px}
+.hero h1{font-family:var(--display);font-size:clamp(34px,5.5vw,60px);line-height:1.08;margin:0 0 14px;max-width:640px}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p.lead{font-size:18px;color:#cfdbe8;max-width:520px;margin:0 0 24px}
+.sample{display:inline-block;font:600 11px var(--body);letter-spacing:1px;border-radius:6px;padding:2px 8px;background:#5a2a1c;color:#ffd5c2}
+.hero .sample{position:absolute;right:20px;bottom:18px;z-index:2}
+/* sections */
+section{padding:72px 0;border-top:1px solid #15304b}
+.center{text-align:center}
+h2{font-family:var(--display);font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:6px 0 12px}
+.sub{color:var(--muted);max-width:600px;margin:0 auto 32px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{margin:10px 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.icon{width:40px;height:40px;border-radius:10px;background:rgba(217,246,75,.12);display:flex;align-items:center;justify-content:center;color:var(--lime);font-size:20px}
+.seg{display:inline-flex;gap:6px;background:var(--navy2);border:1px solid var(--line);border-radius:999px;padding:5px;margin-bottom:24px}
+.seg button{background:none;border:0;color:var(--muted);padding:9px 18px;border-radius:999px;font:600 14px var(--body);cursor:pointer}
+.seg button.on{background:var(--lime);color:var(--navy)}
+.aud{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;text-align:left}
+.aud .card p{color:#cfdbe8}
+.steps{counter-reset:s}
+.steps .card{position:relative;padding-top:30px}
+.steps .card:before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:22px;width:30px;height:30px;border-radius:50%;
+  background:var(--lime);color:var(--navy);font:700 15px/30px var(--body);text-align:center}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media (max-width:820px){.split{grid-template-columns:1fr}.nav .links{display:none}}
+.list{list-style:none;padding:0;margin:0}
+.list li{padding:9px 0 9px 28px;position:relative;border-bottom:1px solid #15304b;color:#cfdbe8}
+.list li:before{content:"✓";position:absolute;left:0;color:var(--lime);font-weight:700}
+.rep{background:var(--navy2);border:1px solid var(--line);border-radius:18px;padding:18px;position:relative}
+.rep .sample{position:absolute;top:14px;right:14px}
+.price{font-family:var(--display);font-size:26px;color:var(--lime);margin:12px 0 4px}
+.pop{border:2px solid var(--lime)}
+.badge{display:inline-block;background:var(--lime);color:var(--navy);font:700 11px var(--body);letter-spacing:1px;border-radius:6px;padding:2px 8px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px;text-align:left}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin:10px 0 0}
+.privacy{background:rgba(217,246,75,.06);border:1px dashed var(--lime);border-radius:16px;padding:24px;max-width:760px;margin:0 auto}
+footer{border-top:1px solid #15304b;padding:36px 0 110px;color:var(--muted);font-size:14px}
+.socials{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.socials a{border:1px solid var(--line);border-radius:999px;padding:7px 14px;text-decoration:none;font-size:13px}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(11,30,51,.94);border-top:1px solid #1a3550;padding:10px 0;backdrop-filter:blur(8px)}
+.sticky .wrap{display:flex;gap:10px;justify-content:center}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- =====================================================================
+  EDIT HERE — everything you may need to change is in this CONFIG block.
+  Leave a value as "" to hide that button.
+====================================================================== -->
+<script>
+const CONFIG = {
+  line:      "",   // LINE OA link, e.g. "https://lin.ee/xxxxxxx" or "https://line.me/R/ti/p/@tactiq"
+  whatsapp:  "",   // e.g. "https://wa.me/66812345678"
+  instagram: "",   // e.g. "https://instagram.com/tactiq.tennis"
+  facebook:  "",
+  youtube:   "",
+  email:     "",   // e.g. "hello@tactiq.tennis"
+  // Prices in baht as text. Leave "" to show "Contact for price".
+  priceSingle:  "",
+  priceMonthly: "",
+  // Real-court hero clips (3–4 s each, muted, landscape). Put the files in /media
+  // and list them here, e.g. ["media/hero1.mp4","media/hero2.mp4"].
+  // Only footage with consent. While this is empty, a SAMPLE rally animation shows.
+  heroVideos: [],
+};
+</script>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">TACTIQ TENNIS</a>
+    <nav class="links">
+      <a href="#features" data-i="nav_features">Features</a>
+      <a href="#who" data-i="nav_who">Who it's for</a>
+      <a href="#how" data-i="nav_how">How it works</a>
+      <a href="#packages" data-i="nav_packages">Packages</a>
+      <a href="#faq" data-i="nav_faq">FAQ</a>
+    </nav>
+    <a class="btn p sm js-line" href="#" data-i="cta_line_short">LINE</a>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="hero-media" id="heroMedia">
+    <!-- SAMPLE rally animation: shown until real-court clips are added in CONFIG.heroVideos -->
+    <svg id="heroSample" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="1600" height="900" fill="#0f2a44"/>
+      <polygon points="620,860 1520,860 1340,250 860,250" fill="#2b4d9b" stroke="#f0f7ec" stroke-width="3"/>
+      <polygon points="700,860 1440,860 1290,250 910,250" fill="none" stroke="#f0f7ec" stroke-width="2"/>
+      <line x1="790" y1="560" x2="1400" y2="560" stroke="#f0f7ec" stroke-width="2"/>
+      <line x1="1095" y1="560" x2="1100" y2="860" stroke="#f0f7ec" stroke-width="2"/>
+      <line x1="740" y1="470" x2="1460" y2="470" stroke="#f0f7ec" stroke-width="5" stroke-dasharray="10 7"/>
+      <path id="trail" d="M960 830 Q1060 300 1210 330 Q1150 280 1010 760 Q1120 260 1250 300" fill="none" stroke="#d9f64b" stroke-width="7" stroke-linecap="round" stroke-dasharray="1600" stroke-dashoffset="1600">
+        <animate attributeName="stroke-dashoffset" values="1600;0;0" keyTimes="0;.7;1" dur="5s" repeatCount="indefinite"/>
+      </path>
+      <ellipse cx="1210" cy="330" rx="34" ry="11" fill="none" stroke="#d9f64b" stroke-width="4"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.22;.25;.9;1" dur="5s" repeatCount="indefinite"/></ellipse>
+      <ellipse cx="1010" cy="760" rx="50" ry="16" fill="none" stroke="#d9f64b" stroke-width="4"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.45;.48;.9;1" dur="5s" repeatCount="indefinite"/></ellipse>
+      <g transform="translate(1440,60)"><rect width="120" height="210" rx="6" fill="#163250" stroke="#f0f7ec" stroke-width="2" opacity=".92"/>
+        <line x1="0" y1="105" x2="120" y2="105" stroke="#f0f7ec" stroke-dasharray="5 4"/><circle cx="80" cy="40" r="6" fill="#d9f64b"/><circle cx="45" cy="170" r="6" fill="#38bdf8"/></g>
+    </svg>
+  </div>
+  <div class="wrap">
+    <p class="eyebrow" data-i="hero_eyebrow">AI TENNIS MATCH ANALYSIS</p>
+    <h1 data-i="hero_h1">Your match, analysed. <em>No app. No setup.</em></h1>
+    <p class="lead" data-i="hero_lead">Send your phone video on LINE. AI tracks every ball, a tennis analyst checks every point, and you get a report in Thai or English.</p>
+    <a class="btn p js-line" href="#" data-i="cta_line">Send a video on LINE</a>
+    <a class="btn s" href="#report" data-i="cta_sample" style="margin-left:8px">See a sample report</a>
+  </div>
+  <span class="sample" id="heroTag">SAMPLE RALLY</span>
+</div>
+
+<section id="features">
+  <div class="wrap center">
+    <p class="eyebrow" data-i="feat_eyebrow">WHAT YOU GET</p>
+    <h2 data-i="feat_h2">Everything from one match video</h2>
+    <p class="sub" data-i="feat_sub">Film from behind the baseline with any phone. We do the rest.</p>
+    <div class="grid3" style="text-align:left">
+      <div class="card"><div class="icon">▶</div><h3 data-i="f1_t">Highlight video</h3><p data-i="f1_d">Ball trail, bounce markers and a live court map on your rallies — 16:9 for YouTube and 9:16 for Reels and TikTok.</p></div>
+      <div class="card"><div class="icon">▦</div><h3 data-i="f2_t">Match report</h3><p data-i="f2_d">Serve placement on the deuce and ad sides, how every point ended, where errors went and where your winning shots landed.</p></div>
+      <div class="card"><div class="icon">✎</div><h3 data-i="f3_t">Training focus</h3><p data-i="f3_d">A tennis analyst's note on the one or two things to train next — written for the player and the coach.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="who">
+  <div class="wrap center">
+    <p class="eyebrow" data-i="who_eyebrow">BUILT FOR</p>
+    <h2 data-i="who_h2">Players, parents and coaches</h2>
+    <div class="seg" role="tablist">
+      <button class="on" data-aud="players" data-i="who_t1">Players</button>
+      <button data-aud="parents" data-i="who_t2">Parents</button>
+      <button data-aud="coaches" data-i="who_t3">Coaches &amp; academies</button>
+    </div>
+    <div class="aud" data-pane="players">
+      <div class="card"><h3 data-i="p1_t">See where points are won</h3><p data-i="p1_d">Know which shots and court positions win you points — and which ones leak errors.</p></div>
+      <div class="card"><h3 data-i="p2_t">Train with a plan</h3><p data-i="p2_d">Every report ends with what to practise this week, not just numbers.</p></div>
+    </div>
+    <div class="aud hide" data-pane="parents">
+      <div class="card"><h3 data-i="pa1_t">Understand the match</h3><p data-i="pa1_d">A clear Thai report you can read on your phone, even if you don't play tennis.</p></div>
+      <div class="card"><h3 data-i="pa2_t">Track progress</h3><p data-i="pa2_d">Compare match to match and see whether training is paying off.</p></div>
+    </div>
+    <div class="aud hide" data-pane="coaches">
+      <div class="card"><h3 data-i="c1_t">Point-by-point data</h3><p data-i="c1_d">Serve, last shot, forced and unforced errors, landing zones — tagged and checked for every point.</p></div>
+      <div class="card"><h3 data-i="c2_t">Squad reports</h3><p data-i="c2_d">Reports for several players across a season, in Thai and English.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap center">
+    <p class="eyebrow" data-i="how_eyebrow">HOW IT WORKS</p>
+    <h2 data-i="how_h2">Four steps, no app</h2>
+    <div class="grid4 steps" style="text-align:left;margin-top:30px">
+      <div class="card"><h3 data-i="s1_t">Film</h3><p data-i="s1_d">Phone on a fence or tripod behind the baseline, landscape.</p></div>
+      <div class="card"><h3 data-i="s2_t">Send on LINE</h3><p data-i="s2_d">Send the video file or a Google Drive link.</p></div>
+      <div class="card"><h3 data-i="s3_t">AI + analyst</h3><p data-i="s3_d">AI tracks ball and players; an analyst checks and tags every point.</p></div>
+      <div class="card"><h3 data-i="s4_t">Get your report</h3><p data-i="s4_d">A phone-ready image, an A4 PDF and your highlight video.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="report">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow" data-i="rep_eyebrow">WHAT'S IN YOUR REPORT</p>
+      <h2 data-i="rep_h2">Numbers you can train with</h2>
+      <ul class="list">
+        <li data-i="r1">Serve placement — T, body and wide, on the deuce and ad sides</li>
+        <li data-i="r2">How points ended — winners, forced and unforced errors</li>
+        <li data-i="r3">Where errors went — net, long or wide</li>
+        <li data-i="r4">Winning patterns — where your best shots land (zones A–D)</li>
+        <li data-i="r5">Court position — net, mid, ahead, behind and deep</li>
+        <li data-i="r6">Training focus from a tennis analyst</li>
+      </ul>
+    </div>
+    <div class="rep">
+      <span class="sample">SAMPLE</span>
+      <svg viewBox="0 0 420 330" style="width:100%;display:block" role="img" aria-label="Sample report charts">
+        <text x="10" y="22" fill="#f0f7ec" font-size="15" font-weight="600">Player A vs Player B</text>
+        <g font-size="11" fill="#9fb3c8">
+          <rect x="10" y="38" width="122" height="62" rx="10" fill="#163250"/><text x="22" y="70" font-size="24" fill="#d9f64b" font-weight="700">62%</text><text x="22" y="90">1st serve in</text>
+          <rect x="145" y="38" width="122" height="62" rx="10" fill="#163250"/><text x="157" y="70" font-size="24" fill="#d9f64b" font-weight="700">14</text><text x="157" y="90">winners</text>
+          <rect x="280" y="38" width="130" height="62" rx="10" fill="#163250"/><text x="292" y="70" font-size="24" fill="#e8975a" font-weight="700">9</text><text x="292" y="90">unforced errors</text>
+        </g>
+        <text x="10" y="128" fill="#cfdbe8" font-size="12">Serve placement · receiver's view</text>
+        <rect x="10" y="136" width="190" height="110" fill="#1a3550" stroke="#f0f7ec"/>
+        <line x1="105" y1="136" x2="105" y2="246" stroke="#f0f7ec"/>
+        <g fill="#d9f64b"><rect x="10" y="136" width="32" height="110" opacity=".5"/><rect x="73" y="136" width="32" height="110" opacity=".25"/><rect x="105" y="136" width="32" height="110" opacity=".7"/><rect x="168" y="136" width="32" height="110" opacity=".35"/></g>
+        <text x="57" y="268" text-anchor="middle" fill="#9fb3c8" font-size="11">AD</text><text x="152" y="268" text-anchor="middle" fill="#9fb3c8" font-size="11">DEUCE</text>
+        <text x="222" y="128" fill="#cfdbe8" font-size="12">How points ended · by zone</text>
+        <g font-size="11" fill="#cfdbe8">
+          <text x="222" y="152">Net</text><rect x="272" y="142" width="80" height="12" fill="#d9f64b"/>
+          <text x="222" y="176">Mid</text><rect x="272" y="166" width="40" height="12" fill="#d9f64b"/><rect x="312" y="166" width="20" height="12" fill="#e8975a"/>
+          <text x="222" y="200">Ahead</text><rect x="272" y="190" width="60" height="12" fill="#d9f64b"/><rect x="332" y="190" width="24" height="12" fill="#f2c14e"/><rect x="356" y="190" width="30" height="12" fill="#e8975a"/>
+          <text x="222" y="224">Behind</text><rect x="272" y="214" width="30" height="12" fill="#d9f64b"/><rect x="302" y="214" width="36" height="12" fill="#f2c14e"/><rect x="338" y="214" width="56" height="12" fill="#e8975a"/>
+          <text x="222" y="248">Deep</text><rect x="272" y="238" width="14" height="12" fill="#f2c14e"/><rect x="286" y="238" width="40" height="12" fill="#e8975a"/>
+        </g>
+        <rect x="10" y="286" width="400" height="36" rx="8" fill="#163250"/>
+        <text x="22" y="309" fill="#d9f64b" font-size="12">Training focus: approach after the deep cross-court forehand</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap center">
+    <p class="eyebrow" data-i="why_eyebrow">WHY TACTIQ</p>
+    <h2 data-i="why_h2">AI speed, human judgement</h2>
+    <div class="grid4" style="text-align:left;margin-top:24px">
+      <div class="card"><h3 data-i="w1_t">No app</h3><p data-i="w1_d">Any phone. Send your video on LINE.</p></div>
+      <div class="card"><h3 data-i="w2_t">Every point checked</h3><p data-i="w2_d">AI finds the bounces; an analyst confirms how each point ended.</p></div>
+      <div class="card"><h3 data-i="w3_t">Thai + English</h3><p data-i="w3_d">Reports for players, parents and coaches.</p></div>
+      <div class="card"><h3 data-i="w4_t">Private by default</h3><p data-i="w4_d">Your video is never posted without your consent.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="packages">
+  <div class="wrap center">
+    <p class="eyebrow" data-i="pk_eyebrow">PACKAGES</p>
+    <h2 data-i="pk_h2">Pick how often you play</h2>
+    <div class="grid3" style="margin-top:24px">
+      <div class="card"><h3 data-i="pk1_t">Single match</h3><p class="price" id="pSingle"></p><p data-i="pk1_d">Highlight video + full match report</p></div>
+      <div class="card pop"><span class="badge" data-i="pk_pop">POPULAR</span><h3 data-i="pk2_t">Monthly</h3><p class="price" id="pMonthly"></p><p data-i="pk2_d">4 matches + a monthly progress review</p></div>
+      <div class="card"><h3 data-i="pk3_t">Club / academy</h3><p class="price" data-i="pk3_p">Talk to us</p><p data-i="pk3_d">Squad reports for coaches across a season</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap center" style="max-width:760px">
+    <p class="eyebrow" data-i="faq_eyebrow">QUESTIONS</p>
+    <h2 data-i="faq_h2">Common questions</h2>
+    <details><summary data-i="q1">What camera do I need?</summary><p data-i="a1">Any recent phone. Film in landscape from behind the baseline, ideally on a fence mount or tripod so the whole court is in frame.</p></details>
+    <details><summary data-i="q2">How long can the video be?</summary><p data-i="a2">A full match is fine. Send the file on LINE or share a Google Drive link.</p></details>
+    <details><summary data-i="q3">Does it work for doubles or indoor courts?</summary><p data-i="a3">The report is built for singles today. Indoor courts work if the lighting is good. Ask us on LINE about doubles.</p></details>
+    <details><summary data-i="q4">Who sees my video?</summary><p data-i="a4">Only our team. We never post a player without consent, and players under 18 need a parent's consent.</p></details>
+    <details><summary data-i="q5">How accurate is it?</summary><p data-i="a5">AI tracks the ball and players; a tennis analyst checks how every point ended, so the report does not rely on AI alone.</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="privacy center">
+      <h3 style="margin:0 0 6px" data-i="pv_t">Your videos stay private</h3>
+      <p style="margin:0;color:#cfdbe8" data-i="pv_d">We use your video only to make your report. Nothing is posted publicly without your written consent, and players under 18 need a parent's consent.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap center">
+    <a class="btn p js-line" href="#" data-i="cta_line">Send a video on LINE</a>
+    <div class="socials" id="socials"></div>
+    <p>© <span id="yr"></span> TactIQ Tennis</p>
+  </div>
+</footer>
+
+<div class="sticky">
+  <div class="wrap">
+    <a class="btn p js-line" href="#" data-i="cta_line">Send a video on LINE</a>
+    <a class="btn s js-wa" href="#">WhatsApp</a>
+  </div>
+</div>
+
+<script>
+const CONTACT = "Contact for price";
+document.getElementById('pSingle').textContent = CONFIG.priceSingle ? '฿' + CONFIG.priceSingle : CONTACT;
+document.getElementById('pMonthly').textContent = CONFIG.priceMonthly ? '฿' + CONFIG.priceMonthly : CONTACT;
+
+// contact buttons
+const link = (sel, url) => document.querySelectorAll(sel).forEach(a => {
+  if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; } else a.classList.add('hide');
+});
+link('.js-line', CONFIG.line);
+link('.js-wa', CONFIG.whatsapp);
+if (!CONFIG.line && !CONFIG.whatsapp) document.querySelector('.sticky').classList.add('hide');
+const so = document.getElementById('socials');
+[['LINE', CONFIG.line], ['WhatsApp', CONFIG.whatsapp], ['Instagram', CONFIG.instagram], ['Facebook', CONFIG.facebook],
+ ['YouTube', CONFIG.youtube], ['Email', CONFIG.email && 'mailto:' + CONFIG.email]].forEach(([n, u]) => {
+  if (!u) return; const a = document.createElement('a'); a.textContent = n; a.href = u; a.target = '_blank'; a.rel = 'noopener'; so.appendChild(a);
+});
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// audience tabs
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('[data-pane]').forEach(p => p.classList.toggle('hide', p.dataset.pane !== b.dataset.aud));
+});
+
+// hero: real-court clips loop one after another; the SAMPLE animation shows until clips are added
+(function () {
+  const vids = CONFIG.heroVideos || [];
+  if (!vids.length) return;
+  const box = document.getElementById('heroMedia');
+  const els = vids.map(src => { const v = document.createElement('video');
+    v.src = src; v.muted = true; v.playsInline = true; v.preload = 'auto'; box.appendChild(v); return v; });
+  let i = 0;
+  const play = () => { els.forEach((v, k) => v.classList.toggle('show', k === i)); els[i].currentTime = 0; els[i].play().catch(() => {}); };
+  els.forEach(v => v.onended = () => { i = (i + 1) % els.length; play(); });
+  document.getElementById('heroSample').style.display = 'none';
+  document.getElementById('heroTag').classList.add('hide');
+  play();
+})();
+</script>
+</body>
+</html>
