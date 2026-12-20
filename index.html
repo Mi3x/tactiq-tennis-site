@@ -52,7 +52,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(11,30,51,.88);backdrop-f
 @media (max-width:760px){
   .hero{flex-direction:column;align-items:stretch;min-height:0;padding:36px 0 0}
   .hero:after{display:none}
-  .hero-media{position:relative;order:2;height:340px;margin-top:20px}
+  .hero-media{position:relative;order:2;height:460px;margin-top:20px}
   .hero-media svg{object-fit:contain}
   #heroSample{preserveAspectRatio:none}
 }
@@ -120,7 +120,10 @@ const CONFIG = {
   // Real-court hero clips (3–4 s each, muted, landscape). Put the files in /media
   // and list them here, e.g. ["media/hero1.mp4","media/hero2.mp4"].
   // Only footage with consent. While this is empty, a SAMPLE rally animation shows.
-  heroVideos: [],
+  heroVideos: ["media/hero_court_wide.mp4"],        // computers (landscape)
+  heroVideosMobile: ["media/hero_court_tall.mp4"],  // phones (portrait); leave [] to use heroVideos
+  heroPoster: "media/poster_wide.jpg",
+  heroCredit: "Hero video: Ahmet Kurt / Pexels",
 };
 </script>
 
@@ -344,6 +347,7 @@ const CONFIG = {
     </div>
     <div class="socials" id="socials"></div>
     <p>© <span id="yr"></span> TactIQ Tennis</p>
+    <p id="credit" style="font-size:12px;margin-top:4px"></p>
   </div>
 </footer>
 
@@ -375,6 +379,7 @@ if (window.matchMedia('(max-width:760px)').matches) {
   const sv = document.getElementById('heroSample');
   sv.setAttribute('viewBox', '690 20 920 880'); sv.setAttribute('preserveAspectRatio', 'xMidYMid meet');
 }
+if (CONFIG.heroVideos.length && CONFIG.heroCredit) document.getElementById('credit').textContent = CONFIG.heroCredit;
 document.getElementById('yr').textContent = new Date().getFullYear();
 
 // audience tabs
@@ -385,11 +390,13 @@ document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
 
 // hero: real-court clips loop one after another; the SAMPLE animation shows until clips are added
 (function () {
-  const vids = CONFIG.heroVideos || [];
+  const mobile = window.matchMedia('(max-width:760px)').matches;
+  const vids = (mobile && CONFIG.heroVideosMobile && CONFIG.heroVideosMobile.length) ? CONFIG.heroVideosMobile : (CONFIG.heroVideos || []);
   if (!vids.length) return;
   const box = document.getElementById('heroMedia');
   const els = vids.map(src => { const v = document.createElement('video');
-    v.src = src; v.muted = true; v.playsInline = true; v.preload = 'auto'; box.appendChild(v); return v; });
+    v.src = src; v.muted = true; v.playsInline = true; v.preload = 'auto'; v.autoplay = true;
+    if (CONFIG.heroPoster && !mobile) v.poster = CONFIG.heroPoster; box.appendChild(v); return v; });
   let i = 0;
   const play = () => { els.forEach((v, k) => v.classList.toggle('show', k === i)); els[i].currentTime = 0; els[i].play().catch(() => {}); };
   els.forEach(v => v.onended = () => { i = (i + 1) % els.length; play(); });
