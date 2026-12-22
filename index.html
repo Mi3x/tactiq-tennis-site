@@ -82,6 +82,15 @@ header{position:sticky;top:0;z-index:20;background:rgba(11,30,51,.88);backdrop-f
 }
 /* sections */
 section{padding:72px 0;border-top:1px solid #15304b}
+/* v2.3: video background behind "How it works" */
+#how{position:relative;overflow:hidden}
+#how .bgv{position:absolute;inset:0;z-index:0}
+#how .bgv video{width:100%;height:100%;object-fit:cover;object-position:center 60%}
+#how .bgv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,30,51,.84),rgba(11,30,51,.66) 45%,rgba(11,30,51,.93))}
+#how .wrap{position:relative;z-index:1}
+#how .card{background:rgba(19,45,72,.78);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.filmchip{display:inline-block;margin:2px 0 4px;padding:6px 14px;border:1px solid #D2693C;color:#f3b796;border-radius:20px;font-size:14px;background:rgba(11,30,51,.6)}
+.bgcredit{position:absolute;right:14px;bottom:8px;z-index:1;font-size:11px;color:#8ea6bf}
 .center{text-align:center}
 h2{font-family:var(--display);font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:6px 0 12px}
 .sub{color:var(--muted);max-width:600px;margin:0 auto 32px}
@@ -300,9 +309,11 @@ const CONFIG = {
 </section>
 
 <section id="how">
+  <div class="bgv"><video id="howVid" poster="media/how_poster.jpg" muted playsinline autoplay loop preload="metadata"></video></div>
   <div class="wrap center">
     <p class="eyebrow" data-i="how_eyebrow">HOW IT WORKS</p>
     <h2 data-i="how_h2">Four steps, no app</h2>
+    <span class="filmchip">▶ Film from behind the baseline — like this</span>
     <div class="grid4 steps" style="text-align:left;margin-top:30px">
       <div class="card"><h3 data-i="s1_t">Film</h3><p data-i="s1_d">Phone on a fence or tripod behind the baseline, landscape.</p></div>
       <div class="card"><h3 data-i="s2_t">Send it to us</h3><p data-i="s2_d">On WhatsApp or LINE — the video file or a Google Drive link.</p></div>
@@ -310,6 +321,7 @@ const CONFIG = {
       <div class="card"><h3 data-i="s4_t">Get your report</h3><p data-i="s4_d">A phone-ready image, an A4 PDF and your highlight video.</p></div>
     </div>
   </div>
+  <span class="bgcredit">Video by Gelato Prod / Pexels</span>
 </section>
 
 <section id="action">
@@ -473,6 +485,9 @@ if (window.matchMedia('(max-width:760px)').matches) {
   const sv = document.getElementById('heroSample');
   sv.setAttribute('viewBox', '690 20 920 880'); sv.setAttribute('preserveAspectRatio', 'xMidYMid meet');
 }
+(function(){ const v=document.getElementById('howVid'); if(!v) return;
+  v.src = window.matchMedia('(max-width:760px)').matches ? 'media/how_tall.mp4' : 'media/how_wide.mp4';
+  v.play && v.play().catch(()=>{}); })();
 if (CONFIG.heroVideos.length && CONFIG.heroCredit) document.getElementById('credit').textContent = CONFIG.heroCredit;
 document.getElementById('yr').textContent = new Date().getFullYear();
 
