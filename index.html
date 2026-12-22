@@ -95,7 +95,7 @@ section{padding:72px 0;border-top:1px solid #15304b}
 .story{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
 .story .ph{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
 .story .ph img{width:100%;display:block}
-.story .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,30,51,.05),rgba(11,30,51,.55))}
+.story .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,30,51,0) 65%,rgba(11,30,51,.6))}
 .story .cap{position:absolute;left:14px;bottom:12px;z-index:1;font-size:12px;color:#d6e2ee}
 .story p:not(.eyebrow){color:var(--muted);font-size:17px;line-height:1.6;margin:0 0 14px}
 .story .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
@@ -425,13 +425,14 @@ const CONFIG = {
 
 <section id="story">
   <div class="wrap story">
-    <div class="ph"><img src="media/about_stands.jpg" alt="Centre court seen from the stands, faces blurred" loading="lazy"><div class="cap">From the stands at Wimbledon · our own photo · faces blurred</div></div>
+    <div class="ph"><img src="media/about_stands_v3.jpg" alt="Centre court seen from the stands, faces blurred" loading="lazy"><div class="cap">From the stands at Wimbledon · our own photo · faces blurred</div></div>
     <div>
-      <p class="eyebrow">WHY WE BUILT TACTIQ</p>
+      <p class="eyebrow">WHY WE BUILT TACTIQ TENNIS</p>
       <h2>Pro-level feedback,<br>at a price every player can afford.</h2>
       <p>At the top of the game, every shot is measured. Most players never get that feedback — a video analyst simply costs too much.</p>
       <p>Juniors, amateurs, weekend players and touring pros all need it. And coaches can't watch every point. TactIQ gives players a match report they can afford, and gives coaches a second pair of eyes.</p>
-      <div class="chips"><span class="chip">Juniors</span><span class="chip">Amateurs</span><span class="chip">Weekend players</span><span class="chip">Touring pros</span><span class="chip c">Coaches</span></div>
+      <p><b style="color:#fff">Clubs and academies</b> can offer it to every member: each player gets a report after their match, each coach gets the numbers, and the club gets a service no one else nearby offers.</p>
+      <div class="chips"><span class="chip">Juniors</span><span class="chip">Amateurs</span><span class="chip">Weekend players</span><span class="chip">Touring pros</span><span class="chip c">Coaches</span><span class="chip c">Clubs &amp; academies</span></div>
       <div class="sig">— TactIQ Tennis</div>
     </div>
   </div>
