@@ -309,7 +309,7 @@ const CONFIG = {
 </section>
 
 <section id="how">
-  <div class="bgv"><video id="howVid" poster="media/how_poster.jpg" muted playsinline autoplay loop preload="metadata"></video></div>
+  <div class="bgv"><video id="howVid" poster="media/how_poster_v231.jpg" muted playsinline autoplay loop preload="metadata"></video></div>
   <div class="wrap center">
     <p class="eyebrow" data-i="how_eyebrow">HOW IT WORKS</p>
     <h2 data-i="how_h2">Four steps, no app</h2>
@@ -486,7 +486,7 @@ if (window.matchMedia('(max-width:760px)').matches) {
   sv.setAttribute('viewBox', '690 20 920 880'); sv.setAttribute('preserveAspectRatio', 'xMidYMid meet');
 }
 (function(){ const v=document.getElementById('howVid'); if(!v) return;
-  v.src = window.matchMedia('(max-width:760px)').matches ? 'media/how_tall.mp4' : 'media/how_wide.mp4';
+  v.src = window.matchMedia('(max-width:760px)').matches ? 'media/how_tall_v231.mp4' : 'media/how_wide_v231.mp4';
   v.play && v.play().catch(()=>{}); })();
 if (CONFIG.heroVideos.length && CONFIG.heroCredit) document.getElementById('credit').textContent = CONFIG.heroCredit;
 document.getElementById('yr').textContent = new Date().getFullYear();
